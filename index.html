@@ -71,12 +71,45 @@
                         </div>
                     </div>
                 </article>
-
-            </div>
-            
-
-            
+            </div>    
         </section>
+        <!-- Accessible Contact Form -->
+        <section id="contact" class="contactSection">
+            <h2>Let's Connect</h2>
+            <form class="contactForm" action="#" method="post">
+                <div class="groupingForm">
+                <label for="firstName">First Name:</label><br>
+                <input type="text" id="firstName" name="firstName" placeholder="First Name" required>
+                </div>
+                <div class="groupingForm">
+                <label for="lastName">Last Name:</label><br>
+                <input type="text" id="lasttName" name="lastName" placeholder="Last Name" required>
+                </div>
+                <div class="groupingForm">
+                    <label for="email">Email</label><br>
+                    <input type="email" id="email" name="email" placeholder="Please Enter Your Email" required>
+                </div>
+                <div class="groupingForm">
+                    <label for="phone">Phone Number:</label><br>
+                    <input type="tel" id="phone" name="phone" placeholder="Please Enter Your Phone Number">
+                </div>
+                <div class="groupingForm">
+                    <label for="subject">What's this about?</label>
+                    <select id="subject" name="subject" required>
+                        <option value="webDesign">Web Design</option>
+                        <option value="webDevelopment">Web Development</option>
+                        <option value="appDevelopment">App Development</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="groupingForm">
+                    <label for="message">Your Message:</label><br>
+                    <textarea id="message" name="message" rows="10" cols="10" placeholder="Tell me about your inquiry, and feel free to share your ideas"></textarea>
+                </div>
+                <button type="submit" class="sendMessage">Send Message</button>
+
+            </form>
+        </section> 
 
 
      </main>
