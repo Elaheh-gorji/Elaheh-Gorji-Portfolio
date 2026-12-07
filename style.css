@@ -285,3 +285,171 @@ border: none;
     color: #8493ad;
     font-size: 13px;
 }
+/* Responsive Style */
+/* Tablet <= 768px*/
+@media (max-width: 768px) {
+    /* Navigation Bar */
+    .navbar {
+        padding: 0 15px;
+    }
+    .logo img {
+        width: 150px;
+    }
+    .navLinks {
+        gap: 18px;
+        padding: 10px 5px;
+    }
+    .navLinks a {
+        font-size: 12px;
+    }
+    /* Project Section */
+    .projectSection {
+        padding: 50px 4%;
+    }
+    .sectionHeader h1 {
+        font-size: 40px;
+    }
+    /* Project Grid */
+    .projectGrid {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+    }
+    .projectImage {
+        height: 280px;
+    }
+    /* Contact Form */
+    .contactSection {
+        padding: 25px 4%;
+    }
+    .contactForm {
+        padding: 25px;
+    }
+    input, select, textarea {
+        max-width: 100%;
+    }
+    /* Footer */
+    .footer {
+        padding: 20px 4% 10px;
+    }
+}
+/* Mobile <= 480px */
+@media (max-width: 480px) {
+    body {
+        padding-top: 135px;
+    }
+    /* Navigation Bar */
+    .navbar {
+        min-height: 135px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        padding: 5px 10px;
+    }
+    .logo img {
+        width: 125px;
+    }
+    .navLinks {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        padding: 5px;
+    }
+    .navLinks a {
+        font-size: 13px;
+    }
+    /* Project Section */
+    .projectSection {
+        padding: 35px 5%;
+    }
+    .sectionHeader h1 {
+        font-size: 32px;
+        margin: 20px 5px 15px;
+    }
+    .sectionHeader p {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+    .sectionDivider {
+        width: 110px;
+        height: 3px;
+    }
+    /* Project Grid */
+    .projectGrid {
+        gap: 25px;
+    }
+    .projectImage {
+        height: 210px;
+    }
+    .categoryBadge {
+        top: 12px;
+        left: 12px;
+        padding: 7px 12px;
+        font-size: 12px;
+    }
+    .projectContent {
+        padding: 18px;
+        gap: 12px;
+    }
+    .projectContent h2 {
+        font-size: 20px;
+    }
+    .projectContent p {
+        font-size: 14px;
+    }
+    .projectGridFooter {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .tech {
+        gap: 7px;
+    }
+
+    .tech span {
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+
+    .projectLink {
+        padding: 9px 15px;
+    }
+
+    /* Contact Form */
+    .contactSection {
+        padding: 20px 5%;
+        margin: 20px auto;
+    }
+    .contactSection h2 {
+        font-size: 23px;
+    }
+    .contactForm {
+        padding: 18px;
+        gap: 20px;
+    }
+    input, select, textarea {
+        padding: 10px;
+        font-size: 14px;
+    }
+    .sendMessage {
+        padding: 11px 22px;
+        font-size: 14px;
+    }
+    /* Footer */
+   .footer {
+        margin-top: 40px;
+        padding: 20px 5% 10px;
+    }
+    .footerContent {
+        flex-direction: column;
+        text-align: center;
+        gap: 18px;
+    }
+    .footerSocialMedia {
+        justify-content: center;
+    }
+    .copy p {
+        font-size: 11px;
+    }
+}
