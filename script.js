@@ -18,8 +18,10 @@ const projects = [
 ];
 const projectGrid = document.querySelector(".projectGrid");
 const searchInput = document.querySelector("#projectSearch");
-
-console.log("Search input:", searchInput);
+searchInput.addEventListener("input", function() {
+    const searchText = searchInput.value;
+    console.log(searchText);
+});
 /* projectGrid.innerHTML = `
     <article class="projectCard">
     <div class="projectImage">
@@ -43,8 +45,13 @@ console.log("Search input:", searchInput);
     projects.forEach(function(project) {
     console.log(project.title);
 });*/
+function renderProjects(projectList) {
 projectGrid.innerHTML = "";
-projects.forEach(function(project) {
+    if (projectList.length === 0) {
+        projectGrid.innerHTML = "<p class='noResults'>Project Not Found.</p>";
+    return;
+}
+projectList.forEach(function(project) {
     projectGrid.innerHTML += `
         <article class="projectCard">
             <div class="projectImage">
@@ -65,6 +72,18 @@ projects.forEach(function(project) {
             </div>
         </article>
     `;
-
 });
-
+}
+renderProjects(projects);
+searchInput.addEventListener("input", function() {
+    const searchText = searchInput.value.toLowerCase();
+    const filteredProjects = projects.filter(function(project) {
+        return (
+            project.title.toLowerCase().includes(searchText) ||
+            project.category.toLowerCase().includes(searchText) ||
+            project.description.toLowerCase().includes(searchText) ||
+            project.technologies.join(" ").toLowerCase().includes(searchText)
+        );
+    });
+    renderProjects(filteredProjects);
+});

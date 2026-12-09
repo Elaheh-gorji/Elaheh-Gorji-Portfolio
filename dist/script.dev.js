@@ -17,7 +17,10 @@ var projects = [{
 }];
 var projectGrid = document.querySelector(".projectGrid");
 var searchInput = document.querySelector("#projectSearch");
-console.log("Search input:", searchInput);
+searchInput.addEventListener("input", function () {
+  var searchText = searchInput.value;
+  console.log(searchText);
+});
 /* projectGrid.innerHTML = `
     <article class="projectCard">
     <div class="projectImage">
@@ -42,9 +45,26 @@ console.log("Search input:", searchInput);
     console.log(project.title);
 });*/
 
-projectGrid.innerHTML = "";
-projects.forEach(function (project) {
-  projectGrid.innerHTML += "\n        <article class=\"projectCard\">\n            <div class=\"projectImage\">\n                <img src=\"".concat(project.image, "\" alt=\"").concat(project.title, "\">\n                <span class=\"categoryBadge\">").concat(project.category, "</span>\n            </div>\n            <div class=\"projectContent\">\n                <h2>").concat(project.title, "</h2>\n                <p>").concat(project.description, "</p>\n                <div class=\"projectGridFooter\">\n                    <div class=\"tech\">\n                        ").concat(project.technologies.map(function (technology) {
-    return "<span>".concat(technology, "</span>");
-  }).join(""), "\n                    </div>\n                    <a href=\"").concat(project.link, "\" class=\"projectLink\">View Project</a>\n                </div>\n            </div>\n        </article>\n    ");
+function renderProjects(projectList) {
+  projectGrid.innerHTML = "";
+
+  if (projectList.length === 0) {
+    projectGrid.innerHTML = "<p class='noResults'>Project Not Found.</p>";
+    return;
+  }
+
+  projectList.forEach(function (project) {
+    projectGrid.innerHTML += "\n        <article class=\"projectCard\">\n            <div class=\"projectImage\">\n                <img src=\"".concat(project.image, "\" alt=\"").concat(project.title, "\">\n                <span class=\"categoryBadge\">").concat(project.category, "</span>\n            </div>\n            <div class=\"projectContent\">\n                <h2>").concat(project.title, "</h2>\n                <p>").concat(project.description, "</p>\n                <div class=\"projectGridFooter\">\n                    <div class=\"tech\">\n                        ").concat(project.technologies.map(function (technology) {
+      return "<span>".concat(technology, "</span>");
+    }).join(""), "\n                    </div>\n                    <a href=\"").concat(project.link, "\" class=\"projectLink\">View Project</a>\n                </div>\n            </div>\n        </article>\n    ");
+  });
+}
+
+renderProjects(projects);
+searchInput.addEventListener("input", function () {
+  var searchText = searchInput.value.toLowerCase();
+  var filteredProjects = projects.filter(function (project) {
+    return project.title.toLowerCase().includes(searchText) || project.category.toLowerCase().includes(searchText) || project.description.toLowerCase().includes(searchText) || project.technologies.join(" ").toLowerCase().includes(searchText);
+  });
+  renderProjects(filteredProjects);
 });
