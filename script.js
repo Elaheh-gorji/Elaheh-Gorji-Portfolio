@@ -17,6 +17,9 @@ const projects = [
     }
 ];
 const projectGrid = document.querySelector(".projectGrid");
+const searchInput = document.querySelector("#projectSearch");
+
+console.log("Search input:", searchInput);
 /* projectGrid.innerHTML = `
     <article class="projectCard">
     <div class="projectImage">
@@ -54,7 +57,7 @@ projects.forEach(function(project) {
                 <div class="projectGridFooter">
                     <div class="tech">
                         ${project.technologies.map(function(technology) {
-                            return <span>${technology}</span>;
+                            return `<span>${technology}</span>`;
                         }).join("")}
                     </div>
                     <a href="${project.link}" class="projectLink">View Project</a>
@@ -64,3 +67,4 @@ projects.forEach(function(project) {
     `;
 
 });
+
