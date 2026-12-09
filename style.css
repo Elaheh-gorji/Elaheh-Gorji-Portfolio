@@ -76,6 +76,34 @@
     border-radius: 5px;
     margin: 18px auto 0;
 }
+/* Search Box */
+.projectSearch {
+    width: 100%;
+    max-width: 500px;
+    margin: 30px auto 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.projectSearch input {
+    width: 100%;
+    padding: 13px 16px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+    font-size: 15px;
+    font-family: inherit;
+}
+.projectSearch input::placeholder {
+    color: rgba(248, 250, 252, 0.65);
+}
+.projectSearch input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
 /* Project Grid */
 .projectGrid {
     display: grid;
@@ -205,12 +233,26 @@
 label {
     font-weight: bold;
 }
-input, select, textarea {
-    width: 50%;
-    padding: 12px;
-    border: 1px solid;
-    border-radius: 5px;
-    font: inherit;
+input, textarea {
+    width: 100%;
+    padding: 13px 16px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+    font-size: 15px;
+    font-family: inherit;
+}
+select {
+    width: 100%;
+    padding: 13px 16px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    font-size: 15px;
+    font-family: inherit;
 }
 input:focus, select:focus, textarea:focus {
     outline: 3px solid #39d5d5;
@@ -219,7 +261,7 @@ button {
     background: linear-gradient(100deg,#A855F7 0%,#6366F1 45%,#2196F3 75%,
 #22D3EE 100%
 );
-border: none;
+    border: none;
     padding: 6px 13px;
     border-radius: 20px;
     font-size: 12px;
@@ -374,6 +416,7 @@ border: none;
         width: 110px;
         height: 3px;
     }
+  
     /* Project Grid */
     .projectGrid {
         gap: 25px;
@@ -452,4 +495,11 @@ border: none;
     .copy p {
         font-size: 11px;
     }
+}
+.noResults {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 18px;
+    color: #f8fafc;
+    padding: 30px;
 }
